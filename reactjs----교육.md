@@ -7,6 +7,11 @@
 5. React.createElement(태그명, attr를 json으로 | null, 노드)
    - `type: keyof ReactHTML, props?: ClassAttributes<T> & P | null, ...children: ReactNode[]): DetailedReactHTMLElement<P, T>;`
 6. 타입스크립트 -> "변수명: 타입" // 기존 -> "타입 변수명"
-7. '...' 연산자 -> 나머지 연산자
-8. createElement로 리턴하는 건, js 객체를 리턴 -> 실제 dom을 리턴하는게 아니라, dom에 매핑되는 js 객체를 리턴
-9. 리액트는 dom을 직접 다루는게 아니라, 매핑되는 js 객체를 다뤄서 메모리상 작업이 진행됨으로 속도가 빠르다.
+    1. '...' 연산자 -> 나머지 연산자
+7. createElement로 리턴하는 건, js 객체를 리턴 -> 실제 dom을 리턴하는게 아니라, dom에 매핑되는 js 객체를 리턴
+8. 리액트는 dom을 직접 다루는게 아니라, 매핑되는 js 객체를 다뤄서 메모리상 작업이 진행됨으로 속도가 빠르다.
+9. const는 es6에서 나온 , var은 global scope로 선언되는 문제점, const는 지역 scope와 final 속성으로 한번 할당이후 변경 불가
+    1. const와 let의 차이는 한번 할당, 여러번 할당의 차이??
+10. 1주차 과제 - [과제 까페](https://cafe.naver.com/ng2spring)
+11. 
+
