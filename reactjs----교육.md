@@ -13,5 +13,17 @@
 9. const는 es6에서 나온 , var은 global scope로 선언되는 문제점, const는 지역 scope와 final 속성으로 한번 할당이후 변경 불가
     1. const와 let의 차이는 한번 할당, 여러번 할당의 차이??
 10. 1주차 과제 - [과제 까페](https://cafe.naver.com/ng2spring)
-11. 
+11. jsx문법에서는 `<h1></h1>` 같이 무조건 닫아야 한다. 실제 dom이 아니기 때문에, img, input 등 전부다.
+12. babeljs의 역할
+    1. jsx를 createElement형태로 변환해주는 라이브러리
+    2. `const title = <h1 id='main-title' title='this is a title'> my first react element </h1>;` 형태로 jsx문법을 사용하고, babel를 사용하면, createElement형태로 변환해준다.
+13. jsx expression -> jsx의 children에 javascript를 넣을때 사용
+    1. `const id = 'main-title';
+const propTitle = 'this is a Title';
+const title = <h1 id={id} title={propTitle}> my first react element </h1>;
+const desc = <p>this is a Description</p>;
+const header = <header> {title} {desc} </header>;` => 'title'같이 중괄호안에 javascript 변수명을 넣음
+    2. css등 예약어 때문에 class는 className으로 입력
+    3. 주석처리는 `{/* 주석 */}`으로 `{/* */}`
+
 
