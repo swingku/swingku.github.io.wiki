@@ -117,6 +117,26 @@ ReactDOM.render(<App/>, document.getElementById('root'));
 
 1. state 값을 변경
 ```javascript
+
+const Header = (props) => {
+  console.log(props);
+  const {title, totalPlayers} = props; // destruct assignment
+  return (
+    <header className="header">
+      <h1 className="h1">{ props.title}</h1>
+      <span className='stats'>Players: {props.totalPlayers }</span>
+    </header>
+  );
+};
+const Player = (props) => (
+  <div className="player">
+    <span className="player-name">
+      <button className="remove-player" onClick={ () => props.removePlayer(props.id) }> X </button>
+      {props.name}
+    </span>
+    <Counter score={props.score}/>
+  </div>
+);
 //class component
 class Counter extends React.Component {
 
@@ -129,7 +149,7 @@ class Counter extends React.Component {
   }
   // arrow function 안에 있는 this는 lexical this로써 자기자신을 가리키게 된다.
   handleScore = (delta) => {
-    console.log('incrementScore', this);
+    // console.log('incrementScore', this);
     // setState를 호출해야만 UI 랜더링이 된다. setState는 비동기 방식으로 진행
     // 이전 상태에 따라 현재 상태를 업데이트 작업을 해야한다.
     // this.setState({score: this.state.score + 1}); // 비동기 방식으로 직접 값을 넣는 형태
@@ -147,4 +167,56 @@ class Counter extends React.Component {
     );
   }
 }
+
+//function component
+// const Counter = (props) => (
+//   <div className="counter">
+//     <button className="counter-action decrement"> - </button>
+//     <span className="counter-score">{props.score}</span>
+//     <button className="counter-action increment"> + </button>
+//   </div>
+// );
+
+
+class App extends React.Component {
+  state = {
+    players: [
+      {name:'LDK', score:30, id:1},
+      {name:'KKK', score:50, id:2},
+      {name:'KWK', score:60, id:3},
+      {name:'LGK', score:20, id:4},
+      {name:'POP', score:100, id:5},
+    ],
+
+  };
+  handleRemovePlayer = (id) => {
+    this.setState(prevState => ({
+      players: prevState.players.filter(item => item.id !== id),
+    }));
+    console.log('remove', id);
+  };
+  render() {
+    return (
+      <div className="scoreboard">
+        <Header title="My score board" totalPlayers={this.state.players.length} />
+        {
+          this.state.players.map(player =>
+            <Player name={player.name} score={player.score} id={player.id} key={player.id} removePlayer={this.handleRemovePlayer} />
+          )
+        }
+      </div>
+    );
+  }
+}
+// const App = (props) => (
+//   <div className="scoreboard">
+//     <Header title="My score board" totalPlayers={props.initialPlayers.length} />
+//     {
+//       props.initialPlayers.map(player =>
+//         <Player name={player.name} score={player.score} key={player.id} />
+//       )
+//     }
+//   </div>
+// );
+ReactDOM.render(<App />, document.getElementById('root'));
 ```
