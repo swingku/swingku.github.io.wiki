@@ -25,5 +25,35 @@ const desc = <p>this is a Description</p>;
 const header = <header> {title} {desc} </header>;` => 'title'같이 중괄호안에 javascript 변수명을 넣음
     1. css등 예약어 때문에 class는 className으로 입력
     1. 주석처리는 `{/* 주석 */}`으로 `{/* */}`
+1. function component, class component
+    1. 시간에 따른 변화가 있는 경우 class 컴포넌트를 사용
+    1. class 컴포넌트는 메모리 사용이  function 보다 큼
+
+```javascript
+// let circleArea = function(pi, r) {
+//   let area = pi * r * r;
+//   return area;
+// };
+// let circleArea = (pi, r) => {
+//   let area = pi * r * r;
+//   return area
+// };
+let circleArea = (pi, r) => pi * r * r;
+
+// 위는 함수 표현식이다. 익명함수 부분을 애로우 펑션으로 바꾸시오
+// 익명 함수 => 애로우 펑션으로 전환 가능
+// function을 없애고 입력 파라메터와 중괄호 사이에 애로우를 삽입
+// 중괄호가 한줄이면 중괄호 생략 가능, return도 생략가능
+
+let result = circleArea(3.14, 3);
+
+console.log(result); //실행 결과 "28.26"
+```
+1. arrow(=>) function
+    - 익명 함수 => 애로우 펑션으로 전환 가능, function을 없애고 입력 파라메터와 중괄호 사이에 애로우를 삽입
+    - 중괄호가 한줄이면 중괄호 생략 가능, return도 생략가능
+    - json을 리턴할려면, {}로 감싸야한다.
+
+
 
 
