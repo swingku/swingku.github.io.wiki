@@ -115,4 +115,36 @@ ReactDOM.render(<App/>, document.getElementById('root'));
 1. 자바스크립트 Array 메서드 map 과 forEach의 차이점 
     - forEach는 루프만 돌아가고, map은 루프후 새로운 배열을 리턴 // map의 새로운 배열을 리턴하는 점이 중요
 
+1. state 값을 변경
+```javascript
+//class component
+class Counter extends React.Component {
 
+  constructor(){
+    super();
+    this.state = {
+      score: 0,
+      time: 10,
+    };
+  }
+  // arrow function 안에 있는 this는 lexical this로써 자기자신을 가리키게 된다.
+  handleScore = (delta) => {
+    console.log('incrementScore', this);
+    // setState를 호출해야만 UI 랜더링이 된다. setState는 비동기 방식으로 진행
+    // 이전 상태에 따라 현재 상태를 업데이트 작업을 해야한다.
+    // this.setState({score: this.state.score + 1}); // 비동기 방식으로 직접 값을 넣는 형태
+    this.setState(prevState => {
+      return { score: prevState.score + delta, };
+    })
+  };
+  render() {
+    return (
+      <div className="counter">
+        <button className="counter-action decrement" onClick={ () => this.handleScore(-1) }> - </button>
+        <span className="counter-score">{this.state.score}</span>
+        <button className="counter-action increment" onClick={ () => this.handleScore(1) }> + </button>
+      </div>
+    );
+  }
+}
+```
