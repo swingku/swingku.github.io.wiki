@@ -220,3 +220,9 @@ class App extends React.Component {
 // );
 ReactDOM.render(<App />, document.getElementById('root'));
 ```
+1. Create React App
+    1. `npx create-react-app scoreboard` = `npm install -g create-react-app` + `create-react-app scoreboard`
+        - npx create-react-app - 최신버전의 create-react-app을 받아서 scoreboard 프로젝트를 생성해라
+        - npm - create-react-app 를 받아서 설치한 후 scoreboard 프로젝트를 생성해라.
+1. CommonJS 스펙의 모듈 가져오기
+    - `var _ = require('lodash');`
