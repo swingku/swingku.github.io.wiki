@@ -53,7 +53,57 @@ console.log(result); //실행 결과 "28.26"
     - 익명 함수 => 애로우 펑션으로 전환 가능, function을 없애고 입력 파라메터와 중괄호 사이에 애로우를 삽입
     - 중괄호가 한줄이면 중괄호 생략 가능, return도 생략가능
     - json을 리턴할려면, {}로 감싸야한다.
+1. 생성자 함수 - 일반 function은 camelcase 로 생성자는 대문자로 시작하는 형태(파스칼 case)가 원칙
+    - 생성자 함수로 사용시
+        - 내부적으로 자기자신을 가리키는 this가 생성
+        - 리턴문이 없다면 this가 리턴
+        - 만약에 리턴문이 있더라도 json 형태가 아니면 this가 리턴
+1. js에서 객체를 생성하는 방법
+    1. new => `var person1 = new Person();`
+    1. 리터럴객체 => `var person1 = {arms: 2, legs: 2};`
 
+1. global this 등 this를 용도에 따라 기억하기
+1. 중요 생각하고 기억하기
+    - Q: function component는 함수 호출인가? 생성자함수를 호출한것인가?
+    - Q: class component 생성자 함수를 호출한것인가?
+1. function component
+    1. 파스칼case 
+    1. react element를 리턴해야됨. -> jsx를 리턴하는 방식으로 사용
+    1. 랜더링
+        1. Header 펑션 컴포넌트를 호출한다.
+        1. 만일 속성이 있다면 속성을 json으로 전달한다.
+        1. name=”ldk” 라면 {name: ‘ldk’} 가 펑션호출시 파라메터로 전달된다.
+```javascript
+const Header = () => (
+  <header className="header">
+    <h1 className="h1">ScoreBoard</h1>
+    <span className='stats'>Players: 1</span>
+  </header>
+);
+const Player = () => (
+  <div className="player">
+    <span className="player-name">
+      LDK
+    </span>
+    <Counter/>
+  </div>
+);
+const Counter = () => (
+  <div className="counter">
+    <button className="counter-action decrement"> - </button>
+    <span className="counter-score">35</span>
+    <button className="counter-action increment"> + </button>
+  </div>
+);
+const App = () => (
+  <div className="scoreboard">
+    <Header/>
+    <Player/>
+  </div>
+);
+ReactDOM.render(<App/>, document.getElementById('root'));
 
+```
+1. aa
 
 
