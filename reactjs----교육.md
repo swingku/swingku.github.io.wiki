@@ -27,7 +27,7 @@ const header = <header> {title} {desc} </header>;` => 'title'같이 중괄호안
     1. 주석처리는 `{/* 주석 */}`으로 `{/* */}`
 1. function component, class component
     1. 시간에 따른 변화가 있는 경우 class 컴포넌트를 사용
-    1. class 컴포넌트는 메모리 사용이  function 보다 큼
+    1. class 컴포넌트는 메모리 사용이  function 보다 큼, class component는 new 생성자 만 사용
 
 ```javascript
 // let circleArea = function(pi, r) {
@@ -67,7 +67,7 @@ console.log(result); //실행 결과 "28.26"
     - Q: function component는 함수 호출인가? 생성자함수를 호출한것인가?
     - Q: class component 생성자 함수를 호출한것인가?
 1. function component
-    1. 파스칼case 
+    1. 파스칼case => native DOM과 차별화를 하기 위해
     1. react element를 리턴해야됨. -> jsx를 리턴하는 방식으로 사용
     1. 랜더링
         1. Header 펑션 컴포넌트를 호출한다.
@@ -104,6 +104,15 @@ const App = () => (
 ReactDOM.render(<App/>, document.getElementById('root'));
 
 ```
-1. aa
+1. reconciliation : 다시 랜더링? / composition : 포함하는 상속?
+
+1. state - 자식의 state 값을 부모에게 넘겨주는 리프팅 업, 부모는 자식들의 state 값들로 로직을 구현
+1. element의 props 값들은 유니디렉션으로 부모에서 자식으로 값이 흐르고, 반대는 X 
+    - 자식은 부모의 props 값을 바꾸면 일치하지 않는 상태가 생길수 있기 때문에 변경하지 않음.
+    - 자식이 부모의 props 값을 바꾸고 싶으면, redux를 이용해서 변경??
+1. `const {title, totalPlayers} = props; // destruct assignment` (es6)
+    - 오른쪽의 json을 해체해서 왼쪽의 name에 해당하면 값을 할당, 없으면 undefined
+1. 자바스크립트 Array 메서드 map 과 forEach의 차이점 
+    - forEach는 루프만 돌아가고, map은 루프후 새로운 배열을 리턴 // map의 새로운 배열을 리턴하는 점이 중요
 
 
